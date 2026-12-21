@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="Create a free temporary email address in seconds. Receive verification messages without exposing your personal inbox.">
+  <title>QuickTemp Mail — Free Temporary Email</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#" aria-label="QuickTemp Mail home">
+      <span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="m4 6 8 7 8-7"/></svg></span>
+      <span>QuickTemp<span class="brand-light">Mail</span></span>
+    </a>
+    <nav><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+    <span class="free-pill"><i></i> 100% Free</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR INBOX, WITHOUT THE SPAM</div>
+        <h1>A fresh email.<br><span>Zero clutter.</span></h1>
+        <p class="hero-sub">Create a temporary email address in seconds. Receive verification messages while keeping your personal inbox private.</p>
+        <div class="trust-row"><span>✓ No sign-up</span><span>✓ Quick setup</span><span>✓ Auto-expiring</span></div>
+      </div>
+      <div class="mail-card" id="mailCard">
+        <div class="card-top">
+          <div><div class="card-label">YOUR TEMPORARY ADDRESS</div><div class="status"><i class="status-dot" id="statusDot"></i><span id="statusText">Not generated yet</span></div></div>
+          <div class="timer-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg><span id="timer">30:00</span></div>
+        </div>
+        <div class="address-box">
+          <span id="emailAddress">Click generate to create your address</span>
+          <button class="icon-btn" id="copyBtn" title="Copy email address" aria-label="Copy email address" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+        </div>
+        <div class="button-row">
+          <button class="primary-btn" id="generateBtn"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg><span>Generate Email</span></button>
+          <button class="secondary-btn" id="newBtn" disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New</button>
+        </div>
+        <div class="card-foot"><span><i class="secure-dot"></i> Private session</span><span>Expires after 30 minutes</span></div>
+      </div>
+    </section>
+
+    <section class="inbox-section" id="inbox">
+      <div class="section-heading">
+        <div><div class="eyebrow small-eyebrow">LIVE INBOX</div><h2>Your messages</h2><p>Incoming emails appear here automatically.</p></div>
+        <div class="inbox-actions"><span class="message-count" id="messageCount">0 messages</span><button class="refresh-btn" id="refreshBtn" disabled><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg> Refresh</button></div>
+      </div>
+      <div class="inbox-panel">
+        <div class="inbox-toolbar"><span>MESSAGE</span><span>RECEIVED</span></div>
+        <div id="messageList" class="message-list">
+          <div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="m4 6 8 7 8-7"/></svg></div><h3>Your inbox is empty</h3><p>Generate an address to start receiving emails.</p></div>
+        </div>
+      </div>
+      <div class="inbox-note"><span>↻</span> This inbox checks for new messages automatically every 12 seconds.</div>
+    </section>
+
+    <section class="ad-slot" id="adSlot" aria-label="Advertisement">
+      <div class="ad-label">ADVERTISEMENT</div>
+      <div class="ad-placeholder"><span class="ad-symbol">✧</span><span>Your ad placement</span><small>Add your approved Monetag website ad code here after account approval.</small></div>
+    </section>
+
+    <section class="benefits" id="how">
+      <div class="center-heading"><div class="eyebrow small-eyebrow">SIMPLE BY DESIGN</div><h2>Temporary email, made easy.</h2><p>Everything you need for quick, cleaner online sign-ups.</p></div>
+      <div class="benefit-grid">
+        <article class="benefit"><div class="benefit-icon blue">⚡</div><h3>Ready in seconds</h3><p>Create a new inbox with one click. No forms, no account, no hassle.</p></article>
+        <article class="benefit"><div class="benefit-icon violet">⌁</div><h3>Keep your inbox clean</h3><p>Use a temporary address for one-time sign-ups and reduce unwanted mail.</p></article>
+        <article class="benefit"><div class="benefit-icon green">◷</div><h3>Auto-expiring</h3><p>Each address expires after 30 minutes in this starter setup.</p></article>
+      </div>
+    </section>
+
+    <section class="privacy-strip" id="privacy"><div class="privacy-icon">♢</div><div><h3>A little more privacy, one sign-up at a time.</h3><p>Use temporary addresses for low-risk registrations. Do not use this service for banking, sensitive accounts, password recovery, or confidential messages.</p></div></section>
+
+    <section class="faq-section" id="faq"><div class="center-heading"><div class="eyebrow small-eyebrow">GOOD TO KNOW</div><h2>Frequently asked questions</h2></div>
+      <div class="faq-list">
+        <details><summary>How does a temporary email work?</summary><p>Generate an address, use it on a website, and incoming messages can appear in this inbox. This starter version connects to the Mail.tm service.</p></details>
+        <details><summary>How long does my address last?</summary><p>The default session is 30 minutes. This front-end timer is not a guaranteed provider-side deletion schedule; see the setup notes before launching publicly.</p></details>
+        <details><summary>Can I send emails from this address?</summary><p>No. This website is designed for receiving messages only.</p></details>
+        <details><summary>Is it safe for important accounts?</summary><p>No. Temporary inboxes are not suitable for banking, healthcare, work accounts, password resets, or anything you may need to recover later.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-icon"><svg viewBox="0 0 24 24"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="m4 6 8 7 8-7"/></svg></span><span>QuickTemp<span class="brand-light">Mail</span></span></a><span>© <span id="year"></span> QuickTemp Mail. Use responsibly.</span><span class="provider-credit">Temporary email API by <a href="https://mail.tm/" target="_blank" rel="noopener">Mail.tm</a></span></div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="messageModal" hidden><div class="message-modal" role="dialog" aria-modal="true" aria-labelledby="modalSubject"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-meta" id="modalFrom"></div><h3 id="modalSubject"></h3><div class="modal-date" id="modalDate"></div><div class="modal-body" id="modalBody"></div></div></div>
+  <script src="config.js"></script><script src="ads.js"></script><script src="app.js"></script>
+</body>
+</html>
