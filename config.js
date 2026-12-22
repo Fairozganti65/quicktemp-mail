@@ -6,7 +6,7 @@ window.QUICKTEMP_CONFIG = {
   maxLifetimeMinutes: 1440,
   pollIntervalMs: 8000,
   mailApiBase: "/api/grabmail",
-  // Add only the official Monetag code supplied for your approved website.
-  // See MONETAG_SETUP.md before enabling ads.
-  monetagEnabled: false
+  monetagEnabled: true,
+  monetagDirectLink: "https://uplcm.com/4/12543602",
+  adCooldownMs: 1500
 };

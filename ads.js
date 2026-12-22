@@ -1,26 +1,35 @@
 /*
- * Monetag integration hook.
- *
- * Monetag's standard website interstitial tag is usually configured from the
- * publisher dashboard (including frequency/capping). Do not invent a zone ID
- * or use Telegram Mini App SDK snippets on a normal website.
- *
- * Once Monetag approves your domain, add its exact website tag as instructed
- * in MONETAG_SETUP.md. If Monetag gives you a documented manual trigger with
- * a completion callback, connect it here. Until then, this safely continues
- * to email creation without pretending an ad was shown.
+ * Monetag Direct Link integration with single-flight lock + cooldown.
+ * Opens at most one ad tab per click on Generate Email / New.
  */
-window.QuickTempAds = {
-  async beforeGenerate() {
-    if (!window.QUICKTEMP_CONFIG.monetagEnabled) return { shown: false, reason: "not-configured" };
-    if (typeof window.showApprovedMonetagInterstitial === "function") {
-      try {
-        await window.showApprovedMonetagInterstitial();
-        return { shown: true };
-      } catch (error) {
-        console.warn("Monetag ad did not complete; continuing email generation.", error);
-      }
+window.QuickTempAds = (() => {
+  let inFlight = false;
+  let lastOpenedAt = 0;
+
+  async function beforeGenerate() {
+    const cfg = window.QUICKTEMP_CONFIG || {};
+    const url = (cfg.monetagDirectLink || "").trim();
+    if (!cfg.monetagEnabled || !url) {
+      return { shown: false, reason: "not-configured" };
     }
-    return { shown: false, reason: "manual-trigger-not-configured" };
+
+    const now = Date.now();
+    const cooldownMs = Number(cfg.adCooldownMs) || 1500;
+    if (inFlight || now - lastOpenedAt < cooldownMs) {
+      return { shown: false, reason: "guarded" };
+    }
+
+    inFlight = true;
+    lastOpenedAt = now;
+    try {
+      window.open(url, "_blank", "noopener,noreferrer");
+      return { shown: true };
+    } finally {
+      setTimeout(() => {
+        inFlight = false;
+      }, cooldownMs);
+    }
   }
-};
+
+  return { beforeGenerate };
+})();
