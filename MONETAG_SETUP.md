@@ -9,10 +9,3 @@ This package does **not** contain a live Monetag zone ID because that ID and tag
 5. Add the official tag to `index.html` exactly where Monetag instructs. Do not use a Telegram Mini App SDK on a normal website.
 6. If Monetag provides a documented manual JavaScript trigger and a completion/close callback for your website format, implement that callback as `window.showApprovedMonetagInterstitial()` in `ads.js`, then set `monetagEnabled: true` in `config.js`.
 7. If Monetag only provides automatic interstitial delivery, it cannot be honestly guaranteed that each Generate button click will show exactly one ad and that the app can wait for its close event. In that case, let Monetag's own frequency/capping system control delivery; do not create a fake ad overlay or count button clicks as impressions.
-
-The email-generation flow is intentionally non-blocking until a real, documented ad callback is configured. This prevents visitors from being trapped if an ad is blocked or fails to load.
-
-Official resources:
-- https://monetag.com/
-- https://help.monetag.com/
-- https://www.monetag.com/formats/interstitial-ads/

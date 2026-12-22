@@ -1,10 +1,10 @@
 /**
  * QuickTemp Mail - Cloudflare Worker + Static Assets
- * Proxies same-origin /api/mailtm/* requests to the Mail.tm API.
+ * Proxies same-origin /api/grabmail/* requests to the GrabMail free API.
  * All other requests are served from the bundled static assets.
  */
-const MAIL_API_ORIGIN = "https://api.mail.tm";
-const API_PREFIX = "/api/mailtm";
+const GRABMAIL_API_ORIGIN = "https://grabmail.io/api/v1";
+const API_PREFIX = "/api/grabmail";
 
 export default {
   async fetch(request, env) {
@@ -16,35 +16,25 @@ export default {
           status: 204,
           headers: {
             "Access-Control-Allow-Origin": url.origin,
-            "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
-            "Access-Control-Allow-Headers": "Accept, Content-Type, Authorization",
+            "Access-Control-Allow-Methods": "GET, DELETE, OPTIONS",
+            "Access-Control-Allow-Headers": "Accept, Content-Type",
             "Access-Control-Max-Age": "86400",
             "Vary": "Origin"
           }
         });
       }
 
-      const upstreamUrl = new URL(MAIL_API_ORIGIN);
       const upstreamPath = url.pathname.slice(API_PREFIX.length) || "/";
-      upstreamUrl.pathname = upstreamPath;
+      const upstreamUrl = new URL(`${GRABMAIL_API_ORIGIN}${upstreamPath}`);
       upstreamUrl.search = url.search;
 
-      // Strict header allowlist: do NOT forward Origin, Referer, Cookie, or Sec-* headers
-      // to prevent Mail.tm / WAF 403 Forbidden rejections on proxied requests.
       const headers = new Headers();
-      const accept = request.headers.get("accept");
-      const contentType = request.headers.get("content-type");
-      const authorization = request.headers.get("authorization");
-
-      headers.set("Accept", accept || "application/ld+json");
-      if (contentType) headers.set("Content-Type", contentType);
-      if (authorization) headers.set("Authorization", authorization);
-      headers.set("User-Agent", "QuickTempMail-Worker/1.0");
+      headers.set("Accept", "application/json");
+      headers.set("User-Agent", "QuickTempMail-Worker/2.0");
 
       const upstreamRequest = new Request(upstreamUrl.toString(), {
         method: request.method,
         headers,
-        body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
         redirect: "manual"
       });
 

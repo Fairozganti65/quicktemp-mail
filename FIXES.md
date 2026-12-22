@@ -1,23 +1,15 @@
-# QuickTemp Mail - Fix & Update Notes
+# QuickTemp Mail - GrabMail Migration Notes
 
-This package fixes all identified issues across the 10 project files:
+This update replaces **Mail.tm** (which returned HTTP 403 to Cloudflare Workers) with **GrabMail** (`https://grabmail.io/api/v1`):
 
-1. **`worker.js` (HTTP 403 fix):**
-   - Replaced blanket browser header forwarding with a strict allowlist (`Accept`, `Content-Type`, `Authorization`, and `User-Agent: QuickTempMail-Worker/1.0`).
-   - Stops forwarding `Origin`, `Referer`, `Cookie`, and `Sec-Fetch-*` / `Sec-Ch-*` headers that commonly trigger `403 Forbidden` responses from Mail.tm / WAF.
-   - Added `Cache-Control: no-store` on proxied API responses.
-2. **`app.js`, `index.html`, `styles.css` (OTP extraction & display):**
-   - Added automatic OTP code detection (`extractOtp()`) on incoming messages and full message bodies (including HTML-only emails stripped safely to plain text).
-   - Added a **Latest OTP Detected** banner above the inbox with a **Copy OTP** button, per-row `OTP: ...` pills, toast notifications, and an OTP box inside the message modal.
-   - Added `deleteAccountBestEffort()` cleanup when generating a new email, clearer `403`/`429` hints, and timer sync with `config.js`.
-3. **`styles.css` (selector fix):**
-   - Fixed `.trust-row span: first-letter` → `.trust-row span:first-letter`.
-4. **`README.md` & `FIXES.md`:**
-   - Updated documentation to match the OTP features, header allowlist, and cleanup behavior.
-
-## Deployment
-Upload/extract all files into your repository root and deploy with:
-
-```bash
-npx wrangler deploy
-```
+1. **`worker.js` & `wrangler.toml`:**
+   - Proxies `/api/grabmail/*` to `https://grabmail.io/api/v1/*` using a clean header allowlist (`Accept: application/json` and `User-Agent: QuickTempMail-Worker/2.0`).
+   - Added `[observability.logs]` enabled in `wrangler.toml` to stay in sync with your Cloudflare dashboard.
+2. **`config.js` & `app.js`:**
+   - Switched to GrabMail's keyless REST API:
+     - `GET /mailbox?address=...` (returns 200 with `count: 0` when empty)
+     - `GET /message/{id}?mailbox=...`
+   - Instant address generation using GrabMail public domains (`grabmail.io`, `mixozia.com`, `linqmail.com`) — no `/domains` or `/accounts` call required, so **Generate Email** works immediately without 403 errors.
+   - Kept automatic OTP detection banner, `OTP:` row pills, toast notifications, and modal OTP copy box.
+3. **`index.html`:**
+   - Updated provider credit and FAQ text to GrabMail and polling note to 8 seconds.
