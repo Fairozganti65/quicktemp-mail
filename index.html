@@ -49,9 +49,19 @@
 
     <section class="inbox-section" id="inbox">
       <div class="section-heading">
-        <div><div class="eyebrow small-eyebrow">LIVE INBOX</div><h2>Your messages</h2><p>Incoming emails appear here automatically.</p></div>
+        <div><div class="eyebrow small-eyebrow">LIVE INBOX</div><h2>Your messages</h2><p>Incoming emails and OTP codes appear here automatically.</p></div>
         <div class="inbox-actions"><span class="message-count" id="messageCount">0 messages</span><button class="refresh-btn" id="refreshBtn" disabled><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg> Refresh</button></div>
       </div>
+
+      <div class="otp-banner" id="otpBanner" hidden>
+        <div>
+          <div class="otp-label">LATEST OTP DETECTED</div>
+          <div class="otp-code" id="otpCodeValue">------</div>
+          <div class="otp-source" id="otpSourceText"></div>
+        </div>
+        <button class="otp-copy-btn" id="copyOtpBtn" type="button">Copy OTP</button>
+      </div>
+
       <div class="inbox-panel">
         <div class="inbox-toolbar"><span>MESSAGE</span><span>RECEIVED</span></div>
         <div id="messageList" class="message-list">
@@ -89,7 +99,7 @@
   <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-icon"><svg viewBox="0 0 24 24"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="m4 6 8 7 8-7"/></svg></span><span>QuickTemp<span class="brand-light">Mail</span></span></a><span>© <span id="year"></span> QuickTemp Mail. Use responsibly.</span><span class="provider-credit">Temporary email API by <a href="https://mail.tm/" target="_blank" rel="noopener">Mail.tm</a></span></div></footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="modal-backdrop" id="messageModal" hidden><div class="message-modal" role="dialog" aria-modal="true" aria-labelledby="modalSubject"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-meta" id="modalFrom"></div><h3 id="modalSubject"></h3><div class="modal-date" id="modalDate"></div><div class="modal-body" id="modalBody"></div></div></div>
+  <div class="modal-backdrop" id="messageModal" hidden><div class="message-modal" role="dialog" aria-modal="true" aria-labelledby="modalSubject"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-meta" id="modalFrom"></div><h3 id="modalSubject"></h3><div class="modal-date" id="modalDate"></div><div class="modal-otp-box" id="modalOtpBox" hidden><div><div class="otp-label">OTP CODE</div><div class="modal-otp-code" id="modalOtpCode">------</div></div><button class="otp-copy-btn" id="modalCopyOtpBtn" type="button">Copy OTP</button></div><div class="modal-body" id="modalBody"></div></div></div>
   <script src="config.js"></script><script src="ads.js"></script><script src="app.js"></script>
 </body>
 </html>

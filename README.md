@@ -4,11 +4,11 @@ A responsive temporary-email website using the Mail.tm API through a same-origin
 
 ## Files
 
-- `worker.js` — Cloudflare Worker; forwards `/api/mailtm/*` requests to Mail.tm and serves the site assets.
+- `worker.js` — Cloudflare Worker; forwards `/api/mailtm/*` requests to Mail.tm using a strict header allowlist and serves the site assets.
 - `wrangler.toml` — Cloudflare Worker and Static Assets configuration.
-- `index.html` — page structure.
+- `index.html` — page structure, including the live OTP banner and modal OTP box.
 - `styles.css` — responsive styling.
-- `app.js` — temporary inbox workflow.
+- `app.js` — temporary inbox workflow with automatic OTP detection, copy controls, and previous-account cleanup.
 - `config.js` — public site settings; API requests use `/api/mailtm` on the same origin.
 - `ads.js` — ad integration hook.
 - `FIXES.md` and `MONETAG_SETUP.md` — project notes.
@@ -25,7 +25,7 @@ For a Git-connected deployment, connect this repository to Cloudflare Workers Bu
 
 This project depends on the third-party Mail.tm service. Domains, availability, rate limits, delivery, retention and terms are controlled by Mail.tm and may change. Confirm that your intended public use and traffic are permitted before launch. This is not a private mail server and should not be used for banking, sensitive accounts, password recovery or confidential messages.
 
-The 30-minute timer is a browser-session expiry. It attempts best-effort account deletion when the timer runs, but is not a guaranteed server-side TTL. Closing the browser or clearing session storage may prevent the deletion request from running.
+The 30-minute timer is a browser-session expiry. It attempts best-effort account deletion when the timer runs or when generating a new email, but is not a guaranteed server-side TTL. Closing the browser or clearing session storage may prevent the deletion request from running.
 
 ## Monetag
 

@@ -29,11 +29,17 @@ export default {
       upstreamUrl.pathname = upstreamPath;
       upstreamUrl.search = url.search;
 
-      const headers = new Headers(request.headers);
-      headers.delete("host");
-      headers.delete("cf-connecting-ip");
-      headers.delete("cf-ipcountry");
-      headers.delete("cf-ray");
+      // Strict header allowlist: do NOT forward Origin, Referer, Cookie, or Sec-* headers
+      // to prevent Mail.tm / WAF 403 Forbidden rejections on proxied requests.
+      const headers = new Headers();
+      const accept = request.headers.get("accept");
+      const contentType = request.headers.get("content-type");
+      const authorization = request.headers.get("authorization");
+
+      headers.set("Accept", accept || "application/ld+json");
+      if (contentType) headers.set("Content-Type", contentType);
+      if (authorization) headers.set("Authorization", authorization);
+      headers.set("User-Agent", "QuickTempMail-Worker/1.0");
 
       const upstreamRequest = new Request(upstreamUrl.toString(), {
         method: request.method,
@@ -47,8 +53,10 @@ export default {
         const responseHeaders = new Headers(upstreamResponse.headers);
         responseHeaders.set("Access-Control-Allow-Origin", url.origin);
         responseHeaders.set("Vary", "Origin");
+        responseHeaders.set("Cache-Control", "no-store");
         responseHeaders.delete("content-encoding");
         responseHeaders.delete("content-length");
+
         return new Response(upstreamResponse.body, {
           status: upstreamResponse.status,
           statusText: upstreamResponse.statusText,
