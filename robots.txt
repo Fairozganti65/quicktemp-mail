@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quicktemp-mail-github.gantifairoz65.workers.dev/sitemap.xml
+Sitemap: https://quicktemp-mail.YOUR-SUBDOMAIN.workers.dev/sitemap.xml

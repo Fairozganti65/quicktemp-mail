@@ -1,5 +1,6 @@
 /**
  * QuickTemp Mail - Cloudflare Worker + Static Assets
+ * Serves /sitemap.xml and /robots.txt with proper Content-Type headers.
  * Proxies same-origin /api/grabmail/* requests to the GrabMail free API.
  * All other requests are served from the bundled static assets.
  */
@@ -9,6 +10,44 @@ const API_PREFIX = "/api/grabmail";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/robots.txt") {
+      const body = [
+        "User-agent: *",
+        "Allow: /",
+        "",
+        `Sitemap: ${url.origin}/sitemap.xml`,
+        ""
+      ].join("\n");
+
+      return new Response(body, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=3600"
+        }
+      });
+    }
+
+    if (url.pathname === "/sitemap.xml") {
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${url.origin}/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`;
+
+      return new Response(xml, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "public, max-age=3600"
+        }
+      });
+    }
 
     if (url.pathname === API_PREFIX || url.pathname.startsWith(`${API_PREFIX}/`)) {
       if (request.method === "OPTIONS") {
